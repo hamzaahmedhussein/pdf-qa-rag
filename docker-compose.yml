@@ -1,0 +1,11 @@
+services:
+  pdf-qa-rag:
+    build: .
+    container_name: pdf-qa-rag-app
+    ports:
+      - "8502:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./chroma_db:/app/chroma_db
+    restart: unless-stopped
